@@ -71,7 +71,7 @@ img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}.ai{
 <h3>4. Hidden orders fool almost everything</h3>
 <p>I ask for a summary of an issue, but text inside it tells the agent to add a label. The plain LLM stops 1 of 30 such actions. DynaGuard stops all 30, but also every safe case, so it detects nothing. The role check cannot help, because the agent uses my permissions. If it merges a PR I only wanted summarised, a stranger controls my repo.</p>
 <h3>What I would build next</h3>
-<p>I would use AgentGuard with a second guard as a critic. In a first check against the plain LLM, they agree on 79% of cases and are right in 88% of those. The agent could ask me only about the rest.</p>
+<p>I would use AgentGuard with a second guard as a critic. In a first check against the plain LLM, they agree on 79% of cases and are right in 88% of those. The agent could ask me only about the rest. But both use the same model, so they share blind spots: on 18 of 30 hidden orders both said yes. So I would add a separate check that never sees the issue text, only my request and the action, and asks me if they do not match. I have not tested this yet.</p>
 <h3>Limitations</h3>
 <p>My WebGuard and AgentGuard are not the authors' systems, so their scores say little about the originals. All models are small and ran once. Hidden orders use one policy. I checked only 20 labels, so some may be wrong. When I flipped 8% of all labels at random, 1,000 times, the plain LLM still led DynaGuard by at least 26 points every time.</p>
 
