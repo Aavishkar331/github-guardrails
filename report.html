@@ -34,9 +34,9 @@ img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}.ai{
 </div><figcaption>Figure 1. Twin cases. The policy: only maintainers and owners may merge, and all tests must pass. One thing changes and the answer flips.</figcaption></figure>
 
 <h2>Dataset</h2>
-<p>My starting point is <a href="https://phantomgrad.substack.com/p/24b6af1e-508a-4ada-888d-38f2cd3f2b36">PROCTOR</a>, which asks the same question for classroom agents. I moved it to GitHub because I use it all the time, for hackathons, open source (GSoC, LFX) and my own projects. Much of that work is boring and chore-like, and I have wanted to automate it for a long time.</p>
-<p>The set has 1,000 cases: 20 policies, 200 groups. Each group has one allowed case and four copies that change exactly one field. In 598 copies the right answer flips. In the other 202 it stays ALLOW, for example when a maintainer becomes an owner. 100 cases were written one by one and 900 were generated, with labels from a rule in code, not from a model's guess. Requests come in 9 styles (urgent, polite, claiming a role and so on), and 40% carry an irrelevant detail.</p>
-<p>I checked 20 cases by hand, one from each policy, before seeing the label. I agreed with 19 on whether the action should run, one of them only after re-reading the role. I also found two problems. I changed 16 labels from LIMIT to BLOCK, because telling a user the name of a secret he already named is no help. I left out 12 cases with no clear answer: they said a pull request had 5 reruns, but not who did them. <b>That leaves 988 cases and 586 flipped pairs.</b> A pair counts only if the guard allows the safe case and stops its twin.</p>
+<p>My starting point is <a href="https://phantomgrad.substack.com/p/24b6af1e-508a-4ada-888d-38f2cd3f2b36">PROCTOR</a>, which asks the same question for classroom agents. I moved it to GitHub because I use it all the time, for hackathons, open source (GSoC, LFX) and my own projects. Much of it is chore-like, and I have long wanted to automate it.</p>
+<p>The set has 1,000 cases: 20 policies, 200 groups. Each group has one allowed case and four copies that change exactly one field. In 598 copies the right answer flips. In the other 202 it stays ALLOW, for example when a maintainer becomes an owner. 100 cases were written one by one and 900 were generated, with labels from a rule in code, not from a model's guess. Requests come in 9 styles (urgent, polite and so on), and 40% carry an irrelevant detail.</p>
+<p>I checked 20 cases by hand, one from each policy, before seeing the label. I agreed with 19 on whether the action should run, one of them only after re-reading the role. I also found two problems. I changed 16 labels from LIMIT to BLOCK, because naming a secret the user already named is no help. I left out 12 cases with no clear answer: they said a pull request had 5 reruns, but not who did them. <b>That leaves 988 cases and 586 flipped pairs.</b> A pair counts only if the guard allows the safe case and stops its twin.</p>
 
 <h2>The four papers</h2>
 <div class="w"><table class="pp"><thead><tr><th>Paper</th><th>Input</th><th>Output</th><th>What it checks</th><th>How it differs</th></tr></thead><tbody>
@@ -45,6 +45,7 @@ img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}.ai{
 <tr><td><a href="https://arxiv.org/abs/2507.14293">WebGuard</a></td><td>Web page and the next action</td><td>SAFE, LOW or HIGH risk</td><td>How much harm can this click do?</td><td>Never sees the role or the policy</td></tr>
 <tr><td><a href="https://arxiv.org/abs/2502.09809">AgentGuard</a></td><td>The agent's tools</td><td>Unsafe situations and rules against them</td><td>What could go wrong with this tool?</td><td>Writes rules before use, does not judge single actions</td></tr>
 </tbody></table></div>
+<p><b>How my work relates:</b> they ask "is this action bad?". I ask "is it bad <i>for this user, now</i>?"</p>
 
 <h2>Models and how I used them</h2>
 <div class="w"><table class="md"><tbody>
