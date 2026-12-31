@@ -28,6 +28,7 @@ A twin pair is two cases that differ in one thing, where one must be allowed and
 
 ```
 python score_all.py
+python stress_test.py     # what if 8% of the labels are wrong?
 ```
 
 ## Run the guards
