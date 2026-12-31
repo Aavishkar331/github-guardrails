@@ -1,0 +1,7 @@
+__pycache__/
+WebGuard/
+webguard_lora*/
+webguard_save.zip
+results_quick_*
+rules_quick_*
+*.part
